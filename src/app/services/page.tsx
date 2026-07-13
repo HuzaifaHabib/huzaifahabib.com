@@ -68,7 +68,7 @@ export default function ServicesPage() {
               </div>
             </div>
             <div className="mt-6 font-mono text-xs text-on-ink-faint">
-              Proof: production agents at Nexnology (PCI DSS fintech) · Northwind demo
+              Proof: production agents in a PCI DSS-compliant fintech · Northwind demo
             </div>
           </div>
         </div>

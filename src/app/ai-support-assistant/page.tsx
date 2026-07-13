@@ -46,7 +46,7 @@ const COMPARISON = [
 const PROOF = [
   {
     text: "Built AI agents that chased overdue invoices automatically, so a fintech's team didn't have to.",
-    meta: "Production · Nexnology · FastAPI + OpenAI Agents SDK",
+    meta: "Production · FastAPI + OpenAI Agents SDK",
   },
   {
     text: "Built a Shopify appointment-scheduling plugin — real Shopify-ecosystem experience.",

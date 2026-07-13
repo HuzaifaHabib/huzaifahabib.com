@@ -69,7 +69,7 @@ export default function AboutPage() {
               I started as a full-stack engineer building the systems businesses actually run on — fintech platforms handling real transactions, ERP consolidations, point-of-sale systems wired into accounting and payments. Four years of learning what &ldquo;production&rdquo; really means: compliance audits, data that can&rsquo;t be wrong, uptime people depend on.
             </p>
             <p className="mb-5">
-              When LLMs arrived, I watched everyone build impressive demos that fell apart on contact with real customers. The gap was obvious: the AI world had plenty of prototypes and very few engineers who knew how to ship. So I brought the production discipline to the AI side — agents at Nexnology that chased overdue invoices inside a PCI DSS-compliant fintech, analytics agents turning transaction data into decisions.
+              When LLMs arrived, I watched everyone build impressive demos that fell apart on contact with real customers. The gap was obvious: the AI world had plenty of prototypes and very few engineers who knew how to ship. So I brought the production discipline to the AI side — production agents that chased overdue invoices inside a PCI DSS-compliant fintech, analytics agents turning transaction data into decisions.
             </p>
             <p className="m-0">
               Now I do it independently: AI systems for businesses that need them to actually work, from Karachi, for clients anywhere.

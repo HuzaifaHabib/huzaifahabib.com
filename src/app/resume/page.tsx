@@ -8,35 +8,31 @@ export const metadata: Metadata = {
   alternates: { canonical: "/resume" },
 };
 
-/** Content from build spec §4 (verified facts only). */
-const JOBS = [
+/** Selected work — outcomes, framed by what was built rather than where. */
+const SELECTED_WORK = [
   {
-    period: "Current",
-    role: "Software Developer",
-    org: "Contour Software Pvt Ltd — Karachi",
-    points: [
-      "Full-stack (MEAN) engineer on a cloud ERP and financial-management platform serving utility providers and governments across the US and Canada.",
-    ],
+    title: "AI support assistants for e-commerce",
+    outcome:
+      "Grounded RAG assistants that answer from a store's real policies, cite their sources, and escalate to a human when unsure. Demo: Northwind Outfitters.",
+    stack: "LangChain · ChromaDB · Llama 3.3 (Groq) · FastAPI",
   },
   {
-    period: "Aug 2021 — Jul 2025",
-    role: "Lead Software Engineer",
-    org: "Nexnology Pvt Ltd — Karachi",
-    points: [
-      "Built production AI agents (FastAPI + OpenAI Agents SDK) automating invoice payment reminders and customer communications, improving collection efficiency; integrated into an Angular web app.",
-      "Built an AI analytics agent turning transaction and customer data into actionable financial insight.",
-      "Architected PCI DSS-compliant fintech systems (Angular, React) — improved transaction efficiency and payment-gateway integrations.",
-      "Led a Next.js POS app integrated with Intuit QuickBooks (OAuth, accounting, inventory) and Stripe; built a Shopify appointment-scheduling plugin (React, React Query, Polaris UI).",
-    ],
+    title: "Production AI agents in a PCI DSS-compliant fintech",
+    outcome:
+      "Agents that chased overdue invoices and handled customer communications automatically, improving collection efficiency; an analytics agent turning transaction data into financial insight.",
+    stack: "FastAPI · OpenAI Agents SDK · Angular",
   },
   {
-    period: "2021 — 2025",
-    role: "Software Engineer",
-    org: "Goddard Discovery — Karachi",
-    points: [
-      "Designed and deployed scalable AWS infrastructure (EC2, S3, ECS, Lambda) and full-stack JavaScript apps.",
-      "Built an automated email notification service (AWS Lambda + SES) that cut response time by 50%.",
-    ],
+    title: "Commerce & payments platforms",
+    outcome:
+      "A Next.js POS integrated with QuickBooks (OAuth, accounting, inventory) and Stripe; a Shopify appointment-scheduling plugin; PCI DSS-compliant fintech systems with payment-gateway integrations.",
+    stack: "Next.js · React · Stripe · QuickBooks · Polaris UI",
+  },
+  {
+    title: "Cloud infrastructure & automation",
+    outcome:
+      "Scalable AWS infrastructure and full-stack apps; an automated email notification service that cut response time by 50%; a CRM sync service between Pipedrive and ActiveCampaign.",
+    stack: "AWS (Lambda, S3, EC2, ECS, SES) · Docker · Python",
   },
 ];
 
@@ -56,7 +52,7 @@ const EDUCATION = [
 
 const CERTS = [
   "Certified Artificial Intelligence Developer — PIAIC",
-  "AWS Cloud Solution Architecture — Contour Software (Techlift)",
+  "AWS Cloud Solution Architecture (Techlift)",
   "Diploma in Big Data Analytics — IBA-CICT Karachi",
   "Frontend Development with React; Server-side Development with Node.js — Coursera (HKUST)",
 ];
@@ -102,25 +98,17 @@ export default function ResumePage() {
 
       {/* Experience */}
       <div className="border-t-2 border-fg pb-4 pt-7">
-        <SectionLabel>Experience</SectionLabel>
-        {JOBS.map((job) => (
-          <div
-            key={job.org}
-            className="grid grid-cols-1 gap-6 border-t border-line py-6 nav:grid-cols-[150px_1fr]"
-          >
-            <div className="font-mono text-xs leading-[1.7] text-muted">{job.period}</div>
-            <div>
-              <div className="mb-1 font-display text-[19px] font-bold tracking-[-0.01em]">
-                {job.role}
-              </div>
-              <div className="mb-3 font-mono text-[12.5px] text-accent">{job.org}</div>
-              {job.points.map((pt, i) => (
-                <div key={i} className="relative mb-2 pl-4 text-[14.5px] leading-[1.65] text-body">
-                  <span className="absolute left-0 text-muted">—</span>
-                  {pt}
-                </div>
-              ))}
+        <SectionLabel>Selected work</SectionLabel>
+        {SELECTED_WORK.map((w) => (
+          <div key={w.title} className="border-t border-line py-6">
+            <div className="mb-2 font-display text-[19px] font-bold tracking-[-0.01em]">
+              {w.title}
             </div>
+            <div className="relative mb-3 pl-4 text-[14.5px] leading-[1.65] text-body">
+              <span className="absolute left-0 text-muted">—</span>
+              {w.outcome}
+            </div>
+            <div className="font-mono text-[12.5px] text-accent">{w.stack}</div>
           </div>
         ))}
       </div>
