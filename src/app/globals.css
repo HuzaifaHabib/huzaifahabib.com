@@ -116,6 +116,29 @@ a:hover {
   }
 }
 
+/* Printing (résumé especially): drop site chrome, force the light palette
+   so any page prints clean on paper regardless of the active theme. */
+@media print {
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --fg: #14181f;
+    --body: #333029;
+    --muted: #6b6555;
+    --line: #cfcabb;
+    --surface: #ffffff;
+    --surface-line: #e9e4d8;
+  }
+  body {
+    background: #fff;
+  }
+  header,
+  footer,
+  .skip-link {
+    display: none !important;
+  }
+}
+
 /* ============================================================
    COMPONENT PRIMITIVES
    ============================================================ */

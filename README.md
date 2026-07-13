@@ -8,25 +8,37 @@ the Claude Design system (project *huzaifahabib.com*).
 - **Design tokens:** CSS variables in `src/app/globals.css`, mapped in `tailwind.config.ts`
 - **Fonts:** Bricolage Grotesque (display) · IBM Plex Sans (body) · IBM Plex Mono (annotations)
 
-## Status — Pass 1 (foundation)
-
-Built so far:
+## Status — all core routes built
 
 - Design system: tokens (light + derived dark), type scale, buttons, chips, cards, forms
-- Shared `SiteHeader` (sticky ink nav + mobile menu + theme toggle) and `SiteFooter`
+- Shared `SiteHeader` (sticky ink nav + mobile menu + active state + theme toggle) and `SiteFooter`
 - Persisted light/dark theme with no-flash inline script
-- **`/` Home** — with signature element #1, the animated "living system" architecture diagram
-- **`/ai-support-assistant`** — the conversion funnel, with signature element #2, the live
-  (scripted) chat widget
-- On-brand `not-found` (404)
+- **`/`** Home — signature element #1, the animated "living system" architecture diagram
+- **`/ai-support-assistant`** — the conversion funnel, signature element #2, the live (scripted) chat widget
+- **`/work`** (filterable) + **`/work/[slug]`** case study (Northwind)
+- **`/services`**, **`/about`** (Person JSON-LD)
+- **`/blog`** + **`/blog/[slug]`** — file-based Markdown posts, one published + draft stubs
+- **`/contact`** (form → `/api/contact`), **`/resume`**, **`/uses`**, on-brand `404`
+- SEO: `sitemap.xml`, `robots.txt`, RSS `feed.xml`, default OG image, per-page metadata + JSON-LD
 
-Not yet built (later passes): `/work` + case studies, `/services`, `/about`, `/blog`
-(+ MDX infra and 3 draft stubs), `/contact`, `/resume`, `/uses`, sitemap/robots/RSS,
-per-page OG images.
+Deferred: per-post OG images, testimonial section (built hidden until real ones exist),
+analytics wiring, a real RAG backend for the Northwind widget, Lighthouse pass.
 
-> **Dark mode note:** the Claude Design phase delivered light-mode tokens only. The dark
-> palette here is *derived* (kept quiet and ink-forward per spec §8). Revisit once design
-> ships official dark values.
+> **Two spec-vs-design notes (spec §9 asks these be flagged, not silently resolved):**
+> - **Dark mode** is *derived* — the Claude Design phase shipped light-mode tokens only.
+>   Kept quiet and ink-forward per spec §8; revisit once design ships official dark values.
+> - **Blog:** the design authored the "hallucination" post as *published*; spec §6 says ship
+>   draft stubs. Since that post is genuine, honest content, it's published and the rest are
+>   clearly-marked drafts. **Résumé** uses the verified §4 facts (the design had placeholder
+>   education/dates).
+
+## Adding content
+
+- **Blog post:** drop an `.mdx` file in `src/content/blog/`. Frontmatter: `title`,
+  `description`, `date` (ISO), `tags` (array), `draft` (bool). `draft: true` shows in the
+  index but gets no page, sitemap, or RSS entry. Reading time is computed automatically.
+- **Project / case study:** edit `src/lib/work.ts` (`projects` array; add a `caseStudies`
+  entry with a `slug` to give it a `/work/[slug]` page).
 
 ## Run locally
 

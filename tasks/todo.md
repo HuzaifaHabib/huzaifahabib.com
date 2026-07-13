@@ -78,7 +78,28 @@ known stale MCP buffer, not real — a fresh tab load shows zero errors).
 
 **Note:** had to stop the dev server before `next build` — concurrent processes lock `.next` (EPERM).
 
-## Next passes
-- `/blog` + MDX infra + 3 draft stubs, `/blog/[slug]`
-- `/contact` (Calendly + form), `/resume` (+PDF), `/uses`
-- SEO/perf: sitemap.xml, robots.txt, RSS, per-page OG images, Lighthouse
+## Pass 3 — blog, contact, resume, uses, SEO (complete)
+
+- [x] File-based blog: `lib/blog.ts` (fs + gray-matter + reading-time), `src/content/blog/*.mdx`
+- [x] `/blog` index (published + drafts, draft badge), `/blog/[slug]` (react-markdown, Article JSON-LD, CTA)
+- [x] 1 published post + 4 draft stubs (outlines only, marked draft)
+- [x] `/contact` — form + `/api/contact` route (forwards to CONTACT_FORM_ENDPOINT or demo-acks) + success state
+- [x] `/resume` — verified §4 facts, print styles, PDF download slot
+- [x] `/uses` — on-brand tool/stack listing (no design; built to system)
+- [x] SEO: `sitemap.ts`, `robots.ts`, `feed.xml` RSS, default `opengraph-image`, print CSS
+- [x] Home "Latest writing" wired to real blog data
+
+**Verified in-browser:** build passes (19 routes). Blog post renders (headings, blockquote,
+list, demo link, Article JSON-LD, tags); index shows 1 published + 4 drafts. Contact API:
+valid → 200 demo-ack, invalid → 422; form success state renders. feed.xml (correct type,
+published only), sitemap.xml, robots.txt all 200. Résumé shows §4 facts, no placeholders.
+/uses renders 4 groups. Fresh-tab console clean on new pages.
+
+**Fixed during pass:** `next-mdx-remote/rsc` 500'd at dev runtime (React 19 dup-instance) →
+swapped to `react-markdown` + `remark-gfm` (stable dev+prod). OG image satori multi-child
+flex error → single text child.
+
+## Remaining (optional / future)
+- Per-post OG images; wire analytics (Plausible/GA env); real RAG backend behind
+  `NEXT_PUBLIC_ASSISTANT_API_URL`; testimonial section switch-on; Lighthouse/perf pass;
+  add résumé PDF + demo video to `public/`.

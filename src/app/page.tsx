@@ -1,17 +1,12 @@
 import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { site } from "@/lib/site";
+import { formatDate, getAllPosts } from "@/lib/blog";
 
 const SERVICES = [
   { num: "01", title: "AI Agents & Assistants", desc: "Systems that answer, decide, and take action — not just chat." },
   { num: "02", title: "AI Integration & Automation", desc: "Adding AI into a product that already exists and can't be rebuilt." },
   { num: "03", title: "Full-Stack Product Engineering", desc: "React, Next.js, Angular front ends on Python and Node back ends." },
-];
-
-const POSTS = [
-  { title: "Why your AI chatbot keeps making things up (and how to stop it)", href: "/blog" },
-  { title: "Prototype vs production: what actually breaks when you ship an AI agent", href: "/blog" },
-  { title: "Chat over your docs: how RAG really works, in plain English", href: "/blog" },
 ];
 
 const CAPABILITIES = [
@@ -21,6 +16,8 @@ const CAPABILITIES = [
 ];
 
 export default function HomePage() {
+  const posts = getAllPosts().slice(0, 3);
+
   return (
     <>
       {/* HERO — full-bleed ink, the loud moment */}
@@ -180,14 +177,14 @@ export default function HomePage() {
         <div className="container-site grid gap-12 nav:[grid-template-columns:220px_1fr]">
           <div className="eyebrow">§ 04 — Writing</div>
           <div>
-            {POSTS.map((post) => (
+            {posts.map((post) => (
               <Link
-                key={post.title}
-                href={post.href}
+                key={post.slug}
+                href={post.draft ? "/blog" : `/blog/${post.slug}`}
                 className="block border-b border-line py-6 text-fg no-underline transition-all hover:pl-3"
               >
                 <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-                  Draft
+                  {post.draft ? "Draft" : `${formatDate(post.date)} · ${post.readingMinutes} min`}
                 </div>
                 <div className="font-display text-[clamp(18px,2vw,24px)] font-bold leading-tight tracking-[-0.01em]">
                   {post.title}
