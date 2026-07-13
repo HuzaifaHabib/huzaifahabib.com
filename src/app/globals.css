@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN TOKENS — huzaifahabib.com
+   Source: Claude Design project "Design System v2".
+   Light values are the design's own. Dark values are DERIVED
+   (the design phase shipped light-only) — kept quiet and
+   ink-forward, "an option, not the personality" (spec §8).
+   ============================================================ */
+:root {
+  /* Theme-aware surfaces (light = the design's native mode) */
+  --bg: #f1ede3;          /* paper — page ground */
+  --fg: #14181f;          /* ink — primary text */
+  --body: #5b5646;        /* body text on paper */
+  --muted: #8a8371;       /* annotations, captions */
+  --line: #d9d3c4;        /* hairlines, ghost numerals */
+  --surface: #ffffff;     /* white cards on paper */
+  --surface-line: #e9e4d8;/* inner card hairlines */
+
+  /* Accent — constant across themes; loud exactly twice per page */
+  --accent: #2b4fe0;
+  --accent-hover: #2140bf;
+  --accent-bright: #5c7cff;
+  --accent-tint: rgba(43, 79, 224, 0.04);
+  --accent-callout: #f4f6fe;
+  --success: #4caf7d;
+  --error: #c4433d;
+
+  /* Ink-band tokens — intentionally-dark full-bleed surfaces (constant) */
+  --ink: #14181f;
+  --ink-2: #1d2230;
+  --ink-3: #171c26;
+  --ink-line: #262c3a;
+  --ink-border: #3d4557;
+  --on-ink: #f1ede3;
+  --on-ink-muted: #a8adbb;
+  --on-ink-dim: #7b8299;
+  --on-ink-faint: #5b6270;
+  --on-accent-muted: #b9c6ff;
+
+  /* Widget demo surfaces */
+  --widget-grad-top: #fbfaf6;
+
+  /* Fonts (bound by next/font in layout.tsx) */
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+[data-theme="dark"] {
+  /* Paper sections invert to a deep ground; ink bands stay dark but lift
+     subtly above it via the hairline borders already in the design. */
+  --bg: #0f1319;
+  --fg: #f1ede3;
+  --body: #b7b3a6;
+  --muted: #8a8371;
+  --line: #2a3040;
+  --surface: #1a1f29;
+  --surface-line: #262c3a;
+
+  --accent-hover: #5c7cff;
+  --accent-tint: rgba(92, 124, 255, 0.08);
+  --accent-callout: #171f33;
+
+  --widget-grad-top: #171c26;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: #f1ede3;
+}
+
+a {
+  color: var(--accent);
+}
+a:hover {
+  color: var(--accent-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   COMPONENT PRIMITIVES
+   ============================================================ */
+@layer components {
+  .container-site {
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: 32px;
+  }
+  @media (max-width: 640px) {
+    .container-site {
+      padding-inline: 20px;
+    }
+  }
+
+  /* Blueprint annotation — the signature recurring motif */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* Buttons — min height 44px always; hover = colour shift + lift */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1;
+    padding: 17px 30px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease,
+      border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+  }
+  .btn-primary:hover {
+    background: var(--accent-bright);
+    color: #fff;
+    transform: translateY(-2px);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--fg);
+    border: 1px solid var(--fg);
+  }
+  .btn-secondary:hover {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  /* On ink bands */
+  .btn-on-ink {
+    background: transparent;
+    color: var(--on-ink);
+    border: 1px solid var(--ink-border);
+  }
+  .btn-on-ink:hover {
+    border-color: var(--on-ink);
+    color: var(--on-ink);
+  }
+  /* Paper button — sits on accent / ink bands */
+  .btn-paper {
+    background: #f1ede3;
+    color: #14181f;
+    border: none;
+  }
+  .btn-paper:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    color: #14181f;
+  }
+
+  /* Stack / tag chip — mono, hairline, no pills */
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 6px 12px;
+    color: var(--muted);
+  }
+
+  /* White card on paper */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--tw-shadow, 0 16px 48px rgba(20, 24, 31, 0.12));
+  }
+
+  /* Form fields */
+  .field-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: var(--body);
+  }
+  .field {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 15px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    background: var(--surface);
+    color: var(--fg);
+  }
+  .field:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(43, 79, 224, 0.15);
+  }
+
+  /* Skip-to-content */
+  .skip-link {
+    position: absolute;
+    left: 16px;
+    top: -60px;
+    z-index: 100;
+    background: var(--accent);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: 4px;
+    font-weight: 600;
+    transition: top 0.15s ease;
+  }
+  .skip-link:focus {
+    top: 16px;
+    color: #fff;
+  }
+}
