@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { nav, site } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
@@ -11,6 +12,9 @@ import { ThemeToggle } from "./ThemeToggle";
  */
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink-line bg-ink/[0.92] backdrop-blur-md">
@@ -29,7 +33,12 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-on-ink-muted no-underline transition-colors hover:text-on-ink"
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`no-underline transition-colors hover:text-on-ink ${
+                isActive(item.href)
+                  ? "border-b-2 border-accent-bright pb-0.5 text-on-ink"
+                  : "text-on-ink-muted"
+              }`}
             >
               {item.label}
             </Link>
@@ -67,9 +76,10 @@ export function SiteHeader() {
               key={item.href}
               href={item.href}
               onClick={() => setOpen(false)}
-              className={`py-3.5 text-[17px] font-medium text-on-ink no-underline ${
-                i > 0 ? "border-t border-ink-line" : ""
-              }`}
+              aria-current={isActive(item.href) ? "page" : undefined}
+              className={`py-3.5 text-[17px] font-medium no-underline ${
+                isActive(item.href) ? "text-accent-bright" : "text-on-ink"
+              } ${i > 0 ? "border-t border-ink-line" : ""}`}
             >
               {item.label}
             </Link>
