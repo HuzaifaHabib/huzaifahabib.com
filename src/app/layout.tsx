@@ -4,6 +4,7 @@ import { site } from "@/lib/site";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ThemeScript } from "@/components/ThemeScript";
+import { PaletteProvider } from "@/components/PaletteProvider";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -62,9 +63,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <SiteHeader />
-        <main id="main">{children}</main>
-        <SiteFooter />
+        <PaletteProvider>
+          <SiteHeader />
+          <main id="main">{children}</main>
+          <SiteFooter />
+        </PaletteProvider>
       </body>
     </html>
   );

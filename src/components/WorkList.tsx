@@ -49,7 +49,7 @@ export function WorkList({ projects }: { projects: ProjectMeta[] }) {
                 </div>
                 <div className="max-w-[56ch] text-[15px] leading-snug text-body">{p.outcome}</div>
                 {p.hasCaseStudy && (
-                  <div className="mt-3 text-sm font-semibold text-accent">Read case study →</div>
+                  <div className="mt-3 text-sm font-semibold text-accent-strong">Read case study →</div>
                 )}
               </div>
               <div className="flex flex-wrap gap-1.5 nav:justify-end">

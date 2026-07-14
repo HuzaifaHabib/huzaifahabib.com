@@ -23,7 +23,7 @@ export default function ServicesPage() {
       <section className="container-site pb-16 pt-[88px]">
         <div className="eyebrow mb-6">Services</div>
         <h1 className="mb-7 max-w-[14ch] font-display text-[clamp(44px,7vw,96px)] font-extrabold leading-[0.96] tracking-[-0.035em]">
-          Three ways I can <span className="text-accent-bright">help.</span>
+          Three ways I can <span className="text-accent-strong">help.</span>
         </h1>
         <p className="max-w-[52ch] text-[17px] leading-relaxed text-body">
           Every engagement starts the same way: a free 20-minute call where I tell you honestly whether this is worth building.

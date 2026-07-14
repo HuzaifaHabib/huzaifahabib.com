@@ -63,7 +63,7 @@ export default function AiSupportAssistantPage() {
       {/* HERO — widget carries the weight */}
       <section className="container-site grid items-center gap-14 pb-[88px] pt-[72px] nav:[grid-template-columns:1.05fr_0.95fr]">
         <div className="animate-heroRise">
-          <div className="mb-6 font-mono text-[13px] uppercase tracking-eyebrow text-accent">
+          <div className="mb-6 font-mono text-[13px] uppercase tracking-eyebrow text-accent-strong">
             AI Support Assistant for online stores
           </div>
           <h1 className="mb-6 max-w-[15ch] font-display text-[clamp(38px,5.4vw,68px)] font-extrabold leading-none tracking-[-0.03em]">

@@ -73,7 +73,7 @@ export default function ResumePage() {
           </h1>
           <div className="mt-3 text-[16px] text-body">
             {site.title} · {site.location} ·{" "}
-            <a href={`mailto:${site.email}`} className="text-accent no-underline hover:underline">
+            <a href={`mailto:${site.email}`} className="text-accent-strong no-underline hover:underline">
               {site.email}
             </a>
           </div>
@@ -108,7 +108,7 @@ export default function ResumePage() {
               <span className="absolute left-0 text-muted">—</span>
               {w.outcome}
             </div>
-            <div className="font-mono text-[12.5px] text-accent">{w.stack}</div>
+            <div className="font-mono text-[12.5px] text-accent-strong">{w.stack}</div>
           </div>
         ))}
       </div>

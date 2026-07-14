@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { nav, site } from "@/lib/site";
 import { ThemeToggle } from "./ThemeToggle";
+import { PaletteControl } from "./PaletteControl";
 
 /**
  * Sticky ink header — consistent across every page, landing page included
@@ -46,11 +47,13 @@ export function SiteHeader() {
           <Link href={site.cta.href} className="btn btn-primary !px-[22px] !py-3 !text-sm">
             {site.cta.label}
           </Link>
+          <PaletteControl />
           <ThemeToggle />
         </nav>
 
         {/* Mobile controls */}
         <div className="flex items-center gap-3 nav:hidden">
+          <PaletteControl />
           <ThemeToggle />
           <button
             type="button"

@@ -235,7 +235,7 @@ export function ChatWidget() {
                   <button
                     type="button"
                     onClick={() => setSourceOpen((v) => !v)}
-                    className="flex animate-msgIn items-center gap-1.5 bg-transparent px-0.5 py-2 font-mono text-[11.5px] text-accent"
+                    className="flex animate-msgIn items-center gap-1.5 bg-transparent px-0.5 py-2 font-mono text-[11.5px] text-accent-strong"
                   >
                     <span>{sourceOpen ? "▾" : "▸"}</span>
                     <span>Source: {active.source}</span>
@@ -268,7 +268,7 @@ export function ChatWidget() {
             <button
               type="button"
               onClick={resetDemo}
-              className="self-start py-1.5 font-sans text-[13px] font-semibold text-muted transition-colors hover:text-accent"
+              className="self-start py-1.5 font-sans text-[13px] font-semibold text-muted transition-colors hover:text-accent-strong"
             >
               ← ask another question
             </button>

@@ -61,7 +61,7 @@ export default async function BlogPostPage({
       />
 
       <article className="mx-auto max-w-[760px] px-8 pb-16 pt-[88px]">
-        <Link href="/blog" className="font-mono text-xs text-muted no-underline hover:text-accent">
+        <Link href="/blog" className="font-mono text-xs text-muted no-underline hover:text-accent-strong">
           ← All writing
         </Link>
         <div className="my-8 mb-5 font-mono text-[12px] uppercase tracking-[0.1em] text-muted">

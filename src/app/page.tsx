@@ -119,7 +119,7 @@ export default function HomePage() {
               href="/work"
               className="card card-hover [--tw-shadow:0_16px_48px_rgba(20,24,31,0.12)] p-8 text-fg no-underline"
             >
-              <div className="mb-3.5 font-mono text-[11px] uppercase tracking-[0.1em] text-accent">
+              <div className="mb-3.5 font-mono text-[11px] uppercase tracking-[0.1em] text-accent-strong">
                 Production — fintech
               </div>
               <div className="mb-2.5 font-display text-[22px] font-bold tracking-[-0.015em]">

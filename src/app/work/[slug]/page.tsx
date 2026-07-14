@@ -43,10 +43,10 @@ export default async function CaseStudyPage({
     <>
       {/* Header */}
       <section className="container-site pb-14 pt-[88px]">
-        <Link href="/work" className="font-mono text-xs text-muted no-underline hover:text-accent">
+        <Link href="/work" className="font-mono text-xs text-muted no-underline hover:text-accent-strong">
           ← All work
         </Link>
-        <div className="my-8 mb-6 font-mono text-[12px] uppercase tracking-eyebrow text-accent">
+        <div className="my-8 mb-6 font-mono text-[12px] uppercase tracking-eyebrow text-accent-strong">
           {study.eyebrow}
         </div>
         <h1 className="mb-7 max-w-[15ch] font-display text-[clamp(40px,6.4vw,88px)] font-extrabold leading-[0.96] tracking-[-0.035em]">

@@ -21,6 +21,7 @@ const config: Config = {
         "surface-line": "var(--surface-line)",
         // Accent (constant across themes)
         accent: "var(--accent)",
+        "accent-strong": "var(--accent-strong)",
         "accent-hover": "var(--accent-hover)",
         "accent-bright": "var(--accent-bright)",
         success: "var(--success)",

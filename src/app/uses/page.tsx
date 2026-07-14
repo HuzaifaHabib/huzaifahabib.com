@@ -72,7 +72,7 @@ export default function UsesPage() {
         <div className="border-t border-line" />
         <p className="mt-8 max-w-[56ch] text-[15px] leading-relaxed text-body">
           Curious whether one of these is right for your problem?{" "}
-          <Link href={site.cta.href} className="text-accent hover:underline">
+          <Link href={site.cta.href} className="text-accent-strong hover:underline">
             Book a free 20-minute call
           </Link>{" "}
           and I&rsquo;ll tell you honestly.

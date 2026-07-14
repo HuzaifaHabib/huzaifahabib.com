@@ -30,9 +30,9 @@ export const markdownComponents: Components = {
   a: ({ node: _n, href = "#", ...props }) => {
     const external = href.startsWith("http");
     return external ? (
-      <a href={href} className="text-accent underline-offset-2 hover:underline" target="_blank" rel="noreferrer" {...props} />
+      <a href={href} className="text-accent-strong underline-offset-2 hover:underline" target="_blank" rel="noreferrer" {...props} />
     ) : (
-      <Link href={href} className="text-accent underline-offset-2 hover:underline" {...props} />
+      <Link href={href} className="text-accent-strong underline-offset-2 hover:underline" {...props} />
     );
   },
 };

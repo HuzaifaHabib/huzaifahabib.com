@@ -19,14 +19,20 @@
   --surface: #ffffff;     /* white cards on paper */
   --surface-line: #efe7db;/* inner card hairlines */
 
-  /* Accent — bright tangerine; loud exactly twice per page. Text on the accent
-     is dark ink (--on-accent), not white — white fails AA on this orange. */
+  /* Accent — swappable per palette (see [data-palette] blocks below); these are
+     the Tangerine defaults. Four accent shades keep everything AA:
+       --accent        bright fill; ink text (--on-accent) sits on it
+       --accent-strong dark accent TEXT on the light ground (flips bright in dark)
+       --accent-bright light tint for accent text/glow on the dark ink bands
+       --accent-hover  link-text hover on the light ground (dark) */
   --accent: #ff5a1f;
-  --accent-hover: #e24310;   /* darker orange — link hover on light ground */
-  --accent-bright: #ff7a47;  /* lighter orange — accent text/glow on ink, button hover */
+  --accent-strong: #c2440d;
+  --accent-bright: #ff7a47;
+  --accent-hover: #a5380a;
   --accent-tint: rgba(255, 90, 31, 0.06);
   --accent-callout: #fff1ea;
-  --on-accent: #191512;      /* text/icons sitting on the orange accent */
+  --on-accent: #191512;      /* dark ink — constant; every palette fill is bright */
+  --on-accent-muted: rgba(25, 21, 18, 0.9); /* muted dark text on the accent band */
   --success: #4caf7d;
   --error: #c4433d;
 
@@ -40,7 +46,6 @@
   --on-ink-muted: #c3baa9;
   --on-ink-dim: #948a7a;
   --on-ink-faint: #6e6354;
-  --on-accent-muted: rgba(25, 21, 18, 0.9); /* muted dark text on the orange band (AA on small text) */
 
   /* Widget demo surfaces */
   --widget-grad-top: #fffbf5;
@@ -49,6 +54,33 @@
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-sans: "IBM Plex Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* ============================================================
+   ACCENT PALETTES — only the accent family changes; the ground, ink, and
+   text colours stay constant so contrast never breaks as the accent cycles.
+   Each fill is bright enough for dark ink text; each --accent-strong is dark
+   enough to read as text on the light ground (dark mode flips it bright).
+   ============================================================ */
+[data-palette="tangerine"] {
+  --accent: #ff5a1f; --accent-strong: #c2440d; --accent-bright: #ff7a47; --accent-hover: #a5380a;
+  --accent-tint: rgba(255, 90, 31, 0.06); --accent-callout: #fff1ea;
+}
+[data-palette="emerald"] {
+  --accent: #17b877; --accent-strong: #0a6e45; --accent-bright: #3ad197; --accent-hover: #085a38;
+  --accent-tint: rgba(23, 184, 119, 0.07); --accent-callout: #e8f7f0;
+}
+[data-palette="cyan"] {
+  --accent: #14b6ce; --accent-strong: #0a6f7e; --accent-bright: #43cfe4; --accent-hover: #08606c;
+  --accent-tint: rgba(20, 182, 206, 0.07); --accent-callout: #e6f6f9;
+}
+[data-palette="magenta"] {
+  --accent: #ff4d9d; --accent-strong: #c01764; --accent-bright: #ff77b6; --accent-hover: #a11354;
+  --accent-tint: rgba(255, 77, 157, 0.07); --accent-callout: #ffe9f2;
+}
+[data-palette="violet"] {
+  --accent: #9a6bff; --accent-strong: #5f30cf; --accent-bright: #b48bff; --accent-hover: #4f27ad;
+  --accent-tint: rgba(154, 107, 255, 0.09); --accent-callout: #efe9fe;
 }
 
 [data-theme="dark"] {
@@ -62,11 +94,24 @@
   --surface: #211b14;
   --surface-line: #33291e;
 
-  --accent-hover: #ff7a47;
-  --accent-tint: rgba(255, 122, 71, 0.12);
-  --accent-callout: #2a1b10;
+  /* On dark grounds, accent TEXT uses the bright tint (works for any palette). */
+  --accent-strong: var(--accent-bright);
+  --accent-hover: var(--accent-bright);
+  --accent-callout: #241a12;
 
   --widget-grad-top: #201a14;
+}
+
+/* Smooth cross-fade while the palette switches (only then, and only if the
+   user hasn't asked to reduce motion). */
+@media (prefers-reduced-motion: no-preference) {
+  html.palette-switching,
+  html.palette-switching *,
+  html.palette-switching *::before,
+  html.palette-switching *::after {
+    transition: background-color 550ms ease, border-color 550ms ease, color 550ms ease,
+      box-shadow 550ms ease, fill 550ms ease, outline-color 550ms ease !important;
+  }
 }
 
 /* ============================================================
@@ -99,7 +144,7 @@ body {
    otherwise beat all Tailwind utilities regardless of specificity. */
 @layer base {
   a {
-    color: var(--accent);
+    color: var(--accent-strong);
   }
   a:hover {
     color: var(--accent-hover);
