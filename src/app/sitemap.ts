@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getPublishedPosts } from "@/lib/blog";
-import { caseStudies } from "@/lib/work";
+import { getCaseStudySlugs } from "@/lib/work.server";
 import { site } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === "" || path === "/ai-support-assistant" ? 1 : 0.7,
   }));
 
-  const caseStudyRoutes = Object.keys(caseStudies).map((slug) => ({
+  const caseStudyRoutes = getCaseStudySlugs().map((slug) => ({
     url: `${site.url}/work/${slug}`,
     lastModified: new Date(),
     changeFrequency: "monthly" as const,

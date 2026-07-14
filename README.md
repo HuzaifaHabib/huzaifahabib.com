@@ -34,13 +34,29 @@ analytics wiring, a real RAG backend for the Northwind widget, Lighthouse pass.
 
 ## Adding content
 
-- **Blog post:** drop an `.mdx` file in `src/content/blog/`. Frontmatter: `title`,
-  `description`, `date` (ISO), `tags` (array), `draft` (bool). `draft: true` is
-  unpublished — the file stays in the repo but never appears on the site (no index row,
-  page, sitemap, or RSS entry); flip it to `false` to publish. Reading time is computed
-  automatically.
-- **Project / case study:** edit `src/lib/work.ts` (`projects` array; add a `caseStudies`
-  entry with a `slug` to give it a `/work/[slug]` page).
+Both blog posts and work samples are Markdown files with frontmatter — add one by
+dropping in a file, then commit and push (Vercel redeploys automatically). Use the
+generators so you never hand-write frontmatter:
+
+```bash
+npm run new:post -- "Why your AI keeps hallucinating"   # → src/content/blog/<slug>.mdx
+npm run new:work -- "Realtime inventory sync"           # → src/content/work/<slug>.mdx
+```
+
+- **Blog post** (`src/content/blog/*.mdx`) — frontmatter: `title`, `description`,
+  `date` (ISO), `tags` (array), `draft` (bool). New posts start as `draft: true`
+  (unpublished — never shown on the site); flip to `false` to publish. Reading time is
+  computed automatically.
+- **Work sample / case study** (`src/content/work/*.mdx`) — frontmatter: `title`,
+  `category` (`AI` | `Full-Stack` | `Cloud`), `tag`, `outcome`, `stack` (array),
+  `order` (lower = earlier), plus `eyebrow` + `intro` for the detail page. **If the file
+  has a body** (the `## Section` headings from the template), it becomes a full
+  `/work/[slug]` case study; **delete the body** for a listed-only sample (no detail page).
+- **Images:** drop into `public/blog/<slug>/` or `public/work/<slug>/` and reference them
+  as `/blog/<slug>/name.png`.
+
+This is a plain file layout on purpose: a git-based CMS UI (e.g. Keystatic) can be added
+later over the exact same `src/content/**` files with no migration.
 
 ## Run locally
 

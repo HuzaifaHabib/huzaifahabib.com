@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { WorkList } from "@/components/WorkList";
-import { projects } from "@/lib/work";
+import { getProjects } from "@/lib/work.server";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export default function WorkPage() {
         <p className="mb-12 max-w-[52ch] text-[17px] leading-relaxed text-body">
           Production AI agents, fintech systems, and full-stack products. Outcomes first, stack after.
         </p>
-        <WorkList projects={projects} />
+        <WorkList projects={getProjects()} />
       </section>
 
       <section className="bg-ink py-[110px] text-on-ink">

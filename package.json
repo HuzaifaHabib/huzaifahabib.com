@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "new:post": "node scripts/new-post.mjs",
+    "new:work": "node scripts/new-work.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

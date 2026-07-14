@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CATEGORIES, type Category, type Project } from "@/lib/work";
+import { CATEGORIES, type Category, type ProjectMeta } from "@/lib/work";
 
-/** Filterable project rows (client — filter state). Rows with a `slug` link to
- *  their case study; the rest render as static rows (no detail page yet). */
-export function WorkList({ projects }: { projects: Project[] }) {
+/** Filterable project rows (client — filter state). Rows with a case study link
+ *  to their detail page; the rest render as static, listed-only rows. */
+export function WorkList({ projects }: { projects: ProjectMeta[] }) {
   const [filter, setFilter] = useState<"All" | Category>("All");
   const shown = filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
@@ -39,7 +39,7 @@ export function WorkList({ projects }: { projects: Project[] }) {
             <>
               <div
                 className="font-mono text-[11px] uppercase tracking-[0.1em]"
-                style={{ color: p.category === "AI" && p.slug ? "var(--accent)" : "var(--muted)" }}
+                style={{ color: p.category === "AI" && p.hasCaseStudy ? "var(--accent)" : "var(--muted)" }}
               >
                 {p.tag}
               </div>
@@ -48,7 +48,7 @@ export function WorkList({ projects }: { projects: Project[] }) {
                   {p.title}
                 </div>
                 <div className="max-w-[56ch] text-[15px] leading-snug text-body">{p.outcome}</div>
-                {p.slug && (
+                {p.hasCaseStudy && (
                   <div className="mt-3 text-sm font-semibold text-accent">Read case study →</div>
                 )}
               </div>
@@ -64,16 +64,16 @@ export function WorkList({ projects }: { projects: Project[] }) {
 
           const cols = "grid grid-cols-1 items-baseline gap-6 border-t border-line py-[34px] nav:grid-cols-[180px_1fr_260px]";
 
-          return p.slug ? (
+          return p.hasCaseStudy ? (
             <Link
-              key={p.title}
+              key={p.slug}
               href={`/work/${p.slug}`}
               className={`${cols} text-fg no-underline transition-all hover:bg-[var(--accent-tint)] hover:pl-4`}
             >
               {inner}
             </Link>
           ) : (
-            <div key={p.title} className={`${cols} cursor-default`}>
+            <div key={p.slug} className={`${cols} cursor-default`}>
               {inner}
             </div>
           );
