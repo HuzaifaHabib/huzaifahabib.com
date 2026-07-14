@@ -92,11 +92,16 @@ body {
   color: #f1ede3;
 }
 
-a {
-  color: var(--accent);
-}
-a:hover {
-  color: var(--accent-hover);
+/* Default link colour lives in @layer base so component/utility hover classes
+   (e.g. the ink header's `hover:text-on-ink`) can override it. Unlayered rules
+   otherwise beat all Tailwind utilities regardless of specificity. */
+@layer base {
+  a {
+    color: var(--accent);
+  }
+  a:hover {
+    color: var(--accent-hover);
+  }
 }
 
 :focus-visible {
