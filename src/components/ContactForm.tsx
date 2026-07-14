@@ -36,7 +36,7 @@ export function ContactForm() {
     return (
       <div className="rounded-card border border-line bg-surface p-10 shadow-[0_24px_64px_rgba(20,24,31,0.08)]">
         <div className="py-12 text-center">
-          <div className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-full bg-accent text-2xl text-white">
+          <div className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-full bg-accent text-2xl text-on-accent">
             ✓
           </div>
           <div className="mb-3 font-display text-[24px] font-bold tracking-[-0.015em]">

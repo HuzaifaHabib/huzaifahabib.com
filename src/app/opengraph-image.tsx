@@ -16,13 +16,13 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#14181F",
-          color: "#F1EDE3",
+          background: "#191512",
+          color: "#FCF8F2",
           padding: "72px",
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", fontSize: 26, letterSpacing: 4, color: "#7B8299", textTransform: "uppercase" }}>
+        <div style={{ display: "flex", fontSize: 26, letterSpacing: 4, color: "#FF7A47", textTransform: "uppercase" }}>
           {site.title}
         </div>
         <div
@@ -39,7 +39,7 @@ export default function OpengraphImage() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", fontSize: 30 }}>
           <div style={{ display: "flex", fontWeight: 700 }}>{site.name}</div>
-          <div style={{ display: "flex", color: "#7B8299", fontSize: 24 }}>huzaifahabib.com</div>
+          <div style={{ display: "flex", color: "#948A7A", fontSize: 24 }}>huzaifahabib.com</div>
         </div>
       </div>
     ),

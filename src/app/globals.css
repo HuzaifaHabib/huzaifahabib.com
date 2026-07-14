@@ -11,37 +11,39 @@
    ============================================================ */
 :root {
   /* Theme-aware surfaces (light = the design's native mode) */
-  --bg: #f1ede3;          /* paper — page ground */
-  --fg: #14181f;          /* ink — primary text */
-  --body: #5b5646;        /* body text on paper */
-  --muted: #8a8371;       /* annotations, captions */
-  --line: #d9d3c4;        /* hairlines, ghost numerals */
+  --bg: #fcf8f2;          /* warm white — page ground */
+  --fg: #191512;          /* ink — primary text */
+  --body: #574f45;        /* body text on paper */
+  --muted: #8c8578;       /* annotations, captions */
+  --line: #e4dbcb;        /* hairlines, ghost numerals */
   --surface: #ffffff;     /* white cards on paper */
-  --surface-line: #e9e4d8;/* inner card hairlines */
+  --surface-line: #efe7db;/* inner card hairlines */
 
-  /* Accent — constant across themes; loud exactly twice per page */
-  --accent: #2b4fe0;
-  --accent-hover: #2140bf;
-  --accent-bright: #5c7cff;
-  --accent-tint: rgba(43, 79, 224, 0.04);
-  --accent-callout: #f4f6fe;
+  /* Accent — bright tangerine; loud exactly twice per page. Text on the accent
+     is dark ink (--on-accent), not white — white fails AA on this orange. */
+  --accent: #ff5a1f;
+  --accent-hover: #e24310;   /* darker orange — link hover on light ground */
+  --accent-bright: #ff7a47;  /* lighter orange — accent text/glow on ink, button hover */
+  --accent-tint: rgba(255, 90, 31, 0.06);
+  --accent-callout: #fff1ea;
+  --on-accent: #191512;      /* text/icons sitting on the orange accent */
   --success: #4caf7d;
   --error: #c4433d;
 
-  /* Ink-band tokens — intentionally-dark full-bleed surfaces (constant) */
-  --ink: #14181f;
-  --ink-2: #1d2230;
-  --ink-3: #171c26;
-  --ink-line: #262c3a;
-  --ink-border: #3d4557;
-  --on-ink: #f1ede3;
-  --on-ink-muted: #a8adbb;
-  --on-ink-dim: #7b8299;
-  --on-ink-faint: #5b6270;
-  --on-accent-muted: #b9c6ff;
+  /* Ink-band tokens — intentionally-dark warm full-bleed surfaces (constant) */
+  --ink: #191512;
+  --ink-2: #241e18;
+  --ink-3: #201a15;
+  --ink-line: #33291f;
+  --ink-border: #483d30;
+  --on-ink: #fcf8f2;
+  --on-ink-muted: #c3baa9;
+  --on-ink-dim: #948a7a;
+  --on-ink-faint: #6e6354;
+  --on-accent-muted: rgba(25, 21, 18, 0.9); /* muted dark text on the orange band (AA on small text) */
 
   /* Widget demo surfaces */
-  --widget-grad-top: #fbfaf6;
+  --widget-grad-top: #fffbf5;
 
   /* Fonts (bound by next/font in layout.tsx) */
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
@@ -52,19 +54,19 @@
 [data-theme="dark"] {
   /* Paper sections invert to a deep ground; ink bands stay dark but lift
      subtly above it via the hairline borders already in the design. */
-  --bg: #0f1319;
-  --fg: #f1ede3;
-  --body: #b7b3a6;
-  --muted: #8a8371;
-  --line: #2a3040;
-  --surface: #1a1f29;
-  --surface-line: #262c3a;
+  --bg: #16110b;
+  --fg: #fcf8f2;
+  --body: #c7bca9;
+  --muted: #8c8578;
+  --line: #322a20;
+  --surface: #211b14;
+  --surface-line: #33291e;
 
-  --accent-hover: #5c7cff;
-  --accent-tint: rgba(92, 124, 255, 0.08);
-  --accent-callout: #171f33;
+  --accent-hover: #ff7a47;
+  --accent-tint: rgba(255, 122, 71, 0.12);
+  --accent-callout: #2a1b10;
 
-  --widget-grad-top: #171c26;
+  --widget-grad-top: #201a14;
 }
 
 /* ============================================================
@@ -89,7 +91,7 @@ body {
 
 ::selection {
   background: var(--accent);
-  color: #f1ede3;
+  color: var(--on-accent);
 }
 
 /* Default link colour lives in @layer base so component/utility hover classes
@@ -187,12 +189,12 @@ body {
   }
   .btn-primary {
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     border: none;
   }
   .btn-primary:hover {
     background: var(--accent-bright);
-    color: #fff;
+    color: var(--on-accent);
     transform: translateY(-2px);
   }
   .btn-secondary {
@@ -273,7 +275,7 @@ body {
   .field:focus {
     border-color: var(--accent);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(43, 79, 224, 0.15);
+    box-shadow: 0 0 0 3px rgba(255, 90, 31, 0.18);
   }
 
   /* Skip-to-content */
@@ -283,7 +285,7 @@ body {
     top: -60px;
     z-index: 100;
     background: var(--accent);
-    color: #fff;
+    color: var(--on-accent);
     padding: 12px 18px;
     border-radius: 4px;
     font-weight: 600;
@@ -291,6 +293,6 @@ body {
   }
   .skip-link:focus {
     top: 16px;
-    color: #fff;
+    color: var(--on-accent);
   }
 }

@@ -149,7 +149,7 @@ export default function HomePage() {
       </section>
 
       {/* FUNNEL HANDOFF — the one loud accent */}
-      <section className="bg-accent py-24 text-white">
+      <section className="bg-accent py-24 text-on-accent">
         <div className="container-site flex flex-wrap items-end justify-between gap-10">
           <div>
             <div className="mb-5 font-mono text-[12px] uppercase tracking-eyebrow text-on-accent-muted">

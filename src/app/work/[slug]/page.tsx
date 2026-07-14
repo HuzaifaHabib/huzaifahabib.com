@@ -67,7 +67,7 @@ export default async function CaseStudyPage({
         <section className="bg-ink px-8 py-16">
           <div className="mx-auto max-w-[1100px]">
             <div className="grid aspect-video place-items-center gap-3 rounded-card border border-dashed border-ink-line bg-ink-3">
-              <div className="grid h-16 w-16 place-items-center rounded-full bg-accent text-[22px] text-white" aria-hidden="true">
+              <div className="grid h-16 w-16 place-items-center rounded-full bg-accent text-[22px] text-on-accent" aria-hidden="true">
                 ▶
               </div>
               <div className="px-6 text-center font-mono text-xs text-on-ink-faint">
@@ -108,7 +108,7 @@ export default async function CaseStudyPage({
 
       {/* Closing CTA */}
       {isDemo ? (
-        <section className="bg-accent py-24 text-white">
+        <section className="bg-accent py-24 text-on-accent">
           <div className="container-site flex flex-wrap items-end justify-between gap-10">
             <div>
               <div className="mb-5 font-mono text-[12px] uppercase tracking-eyebrow text-on-accent-muted">

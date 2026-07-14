@@ -35,6 +35,7 @@ const config: Config = {
         "on-ink-muted": "var(--on-ink-muted)",
         "on-ink-dim": "var(--on-ink-dim)",
         "on-ink-faint": "var(--on-ink-faint)",
+        "on-accent": "var(--on-accent)",
         "on-accent-muted": "var(--on-accent-muted)",
       },
       fontFamily: {
@@ -70,9 +71,9 @@ const config: Config = {
           to: { opacity: "1", transform: "translateY(0)" },
         },
         nodeLight: {
-          "0%, 100%": { borderColor: "var(--ink-line)", boxShadow: "0 0 0 0 rgba(92,124,255,0)" },
-          "8%": { borderColor: "var(--accent-bright)", boxShadow: "0 0 24px 0 rgba(92,124,255,0.35)" },
-          "22%": { borderColor: "var(--ink-line)", boxShadow: "0 0 0 0 rgba(92,124,255,0)" },
+          "0%, 100%": { borderColor: "var(--ink-line)", boxShadow: "0 0 0 0 rgba(255,122,71,0)" },
+          "8%": { borderColor: "var(--accent-bright)", boxShadow: "0 0 24px 0 rgba(255,122,71,0.4)" },
+          "22%": { borderColor: "var(--ink-line)", boxShadow: "0 0 0 0 rgba(255,122,71,0)" },
         },
         packetMove: {
           "0%": { left: "0%", opacity: "0" },

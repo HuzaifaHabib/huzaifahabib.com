@@ -165,7 +165,7 @@ export function ChatWidget() {
       <div className="overflow-hidden rounded-widget border border-line bg-surface shadow-widget">
         {/* Header */}
         <div className="flex items-center gap-3 bg-ink px-5 py-[18px] text-on-ink">
-          <div className="grid h-9 w-9 place-items-center rounded-[8px] bg-accent font-display text-[15px] font-extrabold text-white">
+          <div className="grid h-9 w-9 place-items-center rounded-[8px] bg-accent font-display text-[15px] font-extrabold text-on-accent">
             N
           </div>
           <div className="flex-1">
@@ -289,13 +289,13 @@ export function ChatWidget() {
             disabled={busy}
             aria-label="Ask the demo assistant a question"
             placeholder="Ask about shipping, returns, orders…"
-            className="min-w-0 flex-1 rounded-[10px] bg-bg px-4 py-3 text-[13.5px] text-fg outline-none placeholder:text-muted focus:ring-2 focus:ring-[rgba(43,79,224,0.35)] disabled:opacity-60"
+            className="min-w-0 flex-1 rounded-[10px] bg-bg px-4 py-3 text-[13.5px] text-fg outline-none placeholder:text-muted focus:ring-2 focus:ring-[rgba(255,90,31,0.4)] disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={busy || !input.trim()}
             aria-label="Send question"
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] bg-accent text-white transition-colors hover:bg-accent-bright disabled:opacity-40"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-[10px] bg-accent text-on-accent transition-colors hover:bg-accent-bright disabled:opacity-40"
           >
             ↑
           </button>

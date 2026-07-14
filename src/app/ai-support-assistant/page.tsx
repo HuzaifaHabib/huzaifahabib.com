@@ -268,7 +268,7 @@ export default function AiSupportAssistantPage() {
 
             {/* Connected — most popular */}
             <div className="relative flex flex-col rounded-card bg-ink p-9 text-on-ink shadow-lift">
-              <div className="absolute -top-3 left-9 rounded-sm bg-accent px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-white">
+              <div className="absolute -top-3 left-9 rounded-sm bg-accent px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-on-accent">
                 Most popular
               </div>
               <div className="mb-1 mt-1.5 font-display text-[24px] font-extrabold">Connected</div>
@@ -304,7 +304,7 @@ export default function AiSupportAssistantPage() {
       </section>
 
       {/* RISK REVERSAL — the loud accent moment */}
-      <section className="bg-accent py-[110px] text-white">
+      <section className="bg-accent py-[110px] text-on-accent">
         <div className="container-site">
           <div className="mb-7 font-mono text-[12px] uppercase tracking-eyebrow text-on-accent-muted">
             Try before you pay
