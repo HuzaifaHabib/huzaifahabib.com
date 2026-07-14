@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArchitectureDiagram } from "@/components/ArchitectureDiagram";
 import { site } from "@/lib/site";
-import { formatDate, getAllPosts } from "@/lib/blog";
+import { formatDate, getPublishedPosts } from "@/lib/blog";
 
 const SERVICES = [
   { num: "01", title: "AI Agents & Assistants", desc: "Systems that answer, decide, and take action — not just chat." },
@@ -16,7 +16,7 @@ const CAPABILITIES = [
 ];
 
 export default function HomePage() {
-  const posts = getAllPosts().slice(0, 3);
+  const posts = getPublishedPosts().slice(0, 3);
 
   return (
     <>
@@ -180,11 +180,11 @@ export default function HomePage() {
             {posts.map((post) => (
               <Link
                 key={post.slug}
-                href={post.draft ? "/blog" : `/blog/${post.slug}`}
+                href={`/blog/${post.slug}`}
                 className="block border-b border-line py-6 text-fg no-underline transition-all hover:pl-3"
               >
                 <div className="mb-2 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-                  {post.draft ? "Draft" : `${formatDate(post.date)} · ${post.readingMinutes} min`}
+                  {formatDate(post.date)} · {post.readingMinutes} min
                 </div>
                 <div className="font-display text-[clamp(18px,2vw,24px)] font-bold leading-tight tracking-[-0.01em]">
                   {post.title}

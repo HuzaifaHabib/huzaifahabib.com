@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { formatDate, getAllPosts } from "@/lib/blog";
+import { formatDate, getPublishedPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogPage() {
-  const posts = getAllPosts();
+  const posts = getPublishedPosts();
 
   return (
     <>
@@ -28,38 +28,25 @@ export default function BlogPage() {
       </section>
 
       <section className="container-site pb-24 pt-6">
-        {posts.map((post) => {
-          const meta = post.draft ? "Draft" : `${formatDate(post.date)} · ${post.readingMinutes} min`;
-          const inner = (
-            <>
-              <div className="font-mono text-xs text-muted">{meta}</div>
-              <div>
-                <div className="mb-2.5 font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.15] tracking-[-0.015em]">
-                  {post.title}
-                </div>
-                <div className="max-w-[60ch] text-[15px] leading-snug text-body">
-                  {post.description}
-                </div>
-              </div>
-            </>
-          );
-          const cols =
-            "grid grid-cols-1 items-baseline gap-6 border-t border-line py-9 nav:grid-cols-[200px_1fr]";
-
-          return post.draft ? (
-            <div key={post.slug} className={cols}>
-              {inner}
+        {posts.map((post) => (
+          <Link
+            key={post.slug}
+            href={`/blog/${post.slug}`}
+            className="grid grid-cols-1 items-baseline gap-6 border-t border-line py-9 text-fg no-underline transition-all hover:bg-[var(--accent-tint)] hover:pl-4 nav:grid-cols-[200px_1fr]"
+          >
+            <div className="font-mono text-xs text-muted">
+              {formatDate(post.date)} · {post.readingMinutes} min
             </div>
-          ) : (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className={`${cols} text-fg no-underline transition-all hover:bg-[var(--accent-tint)] hover:pl-4`}
-            >
-              {inner}
-            </Link>
-          );
-        })}
+            <div>
+              <div className="mb-2.5 font-display text-[clamp(22px,2.8vw,32px)] font-bold leading-[1.15] tracking-[-0.015em]">
+                {post.title}
+              </div>
+              <div className="max-w-[60ch] text-[15px] leading-snug text-body">
+                {post.description}
+              </div>
+            </div>
+          </Link>
+        ))}
         <div className="border-t border-line" />
         <div className="mt-6 font-mono text-xs text-muted">
           More coming — one honest post at a time, not a content farm.

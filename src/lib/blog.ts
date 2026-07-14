@@ -6,8 +6,9 @@ import readingTime from "reading-time";
 /**
  * File-based blog. A post is just an .mdx file in src/content/blog with
  * frontmatter — adding one means dropping in a file, not editing code
- * (spec §10). Drafts (`draft: true`) show in the index marked as drafts but
- * get no detail page, no sitemap entry, and no RSS entry.
+ * (spec §10). Drafts (`draft: true`) are unpublished: they never appear on the
+ * site — no index row, no detail page, no sitemap or RSS entry. The files stay
+ * in the repo as works-in-progress until you flip `draft` to false.
  */
 const BLOG_DIR = path.join(process.cwd(), "src", "content", "blog");
 
@@ -47,16 +48,12 @@ function readAll(): Post[] {
 const byDateDesc = (a: PostMeta, b: PostMeta) =>
   (b.date || "").localeCompare(a.date || "");
 
-/** All posts, published first (newest first), then drafts. */
-export function getAllPosts(): PostMeta[] {
-  const all = readAll();
-  const published = all.filter((p) => !p.draft).sort(byDateDesc);
-  const drafts = all.filter((p) => p.draft).sort(byDateDesc);
-  return [...published, ...drafts].map(({ content: _content, ...meta }) => meta);
-}
-
+/** Published posts only, newest first. Drafts are never surfaced publicly. */
 export function getPublishedPosts(): PostMeta[] {
-  return getAllPosts().filter((p) => !p.draft);
+  return readAll()
+    .filter((p) => !p.draft)
+    .sort(byDateDesc)
+    .map(({ content: _content, ...meta }) => meta);
 }
 
 /** A single published post by slug (drafts are treated as not found). */

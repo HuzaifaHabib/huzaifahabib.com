@@ -35,8 +35,10 @@ analytics wiring, a real RAG backend for the Northwind widget, Lighthouse pass.
 ## Adding content
 
 - **Blog post:** drop an `.mdx` file in `src/content/blog/`. Frontmatter: `title`,
-  `description`, `date` (ISO), `tags` (array), `draft` (bool). `draft: true` shows in the
-  index but gets no page, sitemap, or RSS entry. Reading time is computed automatically.
+  `description`, `date` (ISO), `tags` (array), `draft` (bool). `draft: true` is
+  unpublished — the file stays in the repo but never appears on the site (no index row,
+  page, sitemap, or RSS entry); flip it to `false` to publish. Reading time is computed
+  automatically.
 - **Project / case study:** edit `src/lib/work.ts` (`projects` array; add a `caseStudies`
   entry with a `slug` to give it a `/work/[slug]` page).
 
