@@ -52,9 +52,12 @@ export function ContactForm() {
 
   return (
     <div className="rounded-card border border-line bg-surface p-10 shadow-[0_24px_64px_rgba(20,24,31,0.08)]">
-      <div className="mb-7 font-display text-[22px] font-bold tracking-[-0.015em]">
-        Book your free 20-minute call
+      <div className="mb-2 font-display text-[22px] font-bold tracking-[-0.015em]">
+        Send a message
       </div>
+      <p className="mb-7 text-sm leading-relaxed text-muted">
+        Tell me what you&rsquo;re working on and I&rsquo;ll reply within one business day with a couple of times for the call.
+      </p>
       <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
         <div>
           <label htmlFor="name" className="field-label">Name</label>

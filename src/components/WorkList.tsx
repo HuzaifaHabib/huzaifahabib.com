@@ -48,6 +48,9 @@ export function WorkList({ projects }: { projects: Project[] }) {
                   {p.title}
                 </div>
                 <div className="max-w-[56ch] text-[15px] leading-snug text-body">{p.outcome}</div>
+                {p.slug && (
+                  <div className="mt-3 text-sm font-semibold text-accent">Read case study →</div>
+                )}
               </div>
               <div className="flex flex-wrap gap-1.5 nav:justify-end">
                 {p.stack.map((chip) => (
@@ -70,7 +73,7 @@ export function WorkList({ projects }: { projects: Project[] }) {
               {inner}
             </Link>
           ) : (
-            <div key={p.title} className={cols}>
+            <div key={p.title} className={`${cols} cursor-default`}>
               {inner}
             </div>
           );

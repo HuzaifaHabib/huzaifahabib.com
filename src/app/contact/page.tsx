@@ -23,10 +23,17 @@ export default function ContactPage() {
           Tell me what you&rsquo;re building or what&rsquo;s eating your time. I&rsquo;ll tell you honestly whether it&rsquo;s worth automating — and if it isn&rsquo;t, I&rsquo;ll say so and save us both the project.
         </p>
 
-        {calendly && (
-          <a href={calendly} target="_blank" rel="noreferrer" className="btn btn-primary mb-10">
-            {site.cta.label}
-          </a>
+        {calendly ? (
+          <div className="mb-10">
+            <a href={calendly} target="_blank" rel="noreferrer" className="btn btn-primary">
+              {site.cta.label}
+            </a>
+            <p className="mt-3 text-sm text-muted">Pick a time that works — or send a message instead.</p>
+          </div>
+        ) : (
+          <p className="mb-10 max-w-[46ch] text-[15px] leading-relaxed text-muted">
+            Send the note and I&rsquo;ll reply within one business day with a couple of times for the call. No calendar gymnastics.
+          </p>
         )}
 
         <div className="flex max-w-[440px] flex-col">

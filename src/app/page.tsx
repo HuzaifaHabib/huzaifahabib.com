@@ -111,7 +111,7 @@ export default function HomePage() {
                 <div className="font-mono text-xs text-on-ink-faint">
                   LangChain · FastAPI · ChromaDB · Llama 3.3
                 </div>
-                <div className="text-sm font-semibold text-accent-bright">See it live →</div>
+                <div className="text-sm font-semibold text-accent-bright">Read the case study →</div>
               </div>
             </Link>
 
